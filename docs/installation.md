@@ -1,7 +1,8 @@
 # Installasjon av Agentbox
 
 Installer fra repoet på Linux-verten som skal kjøre agentmiljøene.
-Daglig bruk skjer som utvikleren, uten `sudo abx`.
+Utvikleren kjører daglige miljøkommandoer. Administrator bruker `sudo abx system`
+til å [stoppe og starte installasjonen](usage.md#stopp-og-start-agentbox).
 
 Agentimages bygges fra egne Dockerfiles under `~/.config/agentbox/images/`.
 Start, run og exec bygger automatisk ved behov. Medfølgende maler installeres

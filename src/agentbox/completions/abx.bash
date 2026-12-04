@@ -21,7 +21,10 @@ _abx()
   fi
 
   if (( COMP_CWORD == 1 )); then
-    choices="doctor status image validate mount proxy start run stop remove logs login-api-key exec completion --help --json --yes"
+    choices="doctor status system image validate mount proxy start run stop remove logs login-api-key exec completion --help --json --yes"
+  elif [[ "$action" == system ]]; then
+    choices="--help --json"
+    (( COMP_CWORD == 2 )) && choices="up down $choices"
   elif [[ "$action" == image ]]; then
     if (( COMP_CWORD == 2 )); then
       choices="list new edit build inspect remove --help --json --yes"

@@ -98,6 +98,7 @@ kravet er uttømmende verifisert. Installerte scenarier ligger i
 | Midlertidig kjøring | `test_temporary_run.py`, `test_sessions.py`: exitkode, PTY, Ctrl-C, uavhengige parallelle run, logs/status/stop og mountbevaring | Vertsreboot og alle backendfeil krever flere prøver |
 | Eksempelmaler | `test_example_agent_version_in_isolation`, `test_agent_examples_match_cli_templates_and_archive` | Bygg og versjonskommando er prøvd; ikke TUI, innlogging eller modelltrafikk |
 | Daemonrestart | `test_daemon_restart_preserves_home` | Ikke vertsreboot eller avbrudd ved hvert oppstartssteg |
+| Systemstopp og -oppstart | `test_system.py`: rootkrav, UID/hjem, systemd-kall, feilrapportering, aktiv jobb og bevart containerlag og mounts | Systemd-prøven krever den disponible VM-en |
 | Tokenlivssyklus | `test_proxy_credentials`, Go-testene og `credential_proxy.py` med syntetiske tokens | Nye prøver bruker ingen ekte nøkler eller modellkall |
 | Tilstand og logger | `test_state`, kontrollinngangens feilprøver, exec-testens logginnhold og proxyprøvens loggkontroll | Samtidige låser, loggrotasjon og private filmoduser mangler full labdekning |
 | Avinstallasjon | `test_full_uninstall_keeps_mounts_and_returns_ownership`, `test_uninstall` | Egen opt-in, rootful kontrollinstans og sist i labløpet |

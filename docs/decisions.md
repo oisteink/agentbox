@@ -19,6 +19,13 @@ under `/opt/agentbox`; hjelperen bruker isolert Python-oppstart og fast socket.
 Utviklerens ACL-journal ligger separat i `/var/lib/agentbox-operator` med modus
 0700. Agentmiljøene får ingen av disse katalogene montert inn.
 
+Administrator bruker den dedikerte `user@UID.service` og systemd-loginds linger
+til å styre hele installasjonen. Ved stopp trenger CLI-en bare systembussen,
+slik at et heng i Docker eller brukerbussen ikke blokkerer stoppforespørselen.
+CLI-en validerer UID og hjem mot installasjonsinnstillingene før vertsendringer.
+En lås under `/run` hindrer at to systemkommandoer endrer tilstanden samtidig.
+Kommandoene krever root. Den installerte CLI-en starter Python i isolert modus.
+
 ## Lokale imageoppskrifter
 
 Brukerens oppskrifter under XDG/~/.config/agentbox/images er både byggkontekst

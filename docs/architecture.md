@@ -12,6 +12,11 @@ Linux-brukeren `agentbox` eier daemon, images og containerdata. Hjemmet
 `/var/lib/agentbox` er privat og monteres ikke inn i agentcontainerne.
 Containerens hjem er `/home/agent` i dens skrivbare lag.
 
+Administrator styrer installasjonen gjennom den konkrete systemd-brukerinstansen
+for `agentbox`. Rootless Docker og adresse- og øktvakten kjører i denne instansen.
+`abx system up` aktiverer linger, som starter brukerinstansen ved oppstart av
+verten. `abx system down` deaktiverer linger og stopper instansen via systembussen.
+
 Utvikleren bruker Python-CLI-en `abx`. En fast administratorinstallert hjelper
 kjører som `agentbox` via en avgrenset sudo-regel. Den leser en newline-avsluttet
 JSON-header fra ubufret stdin; resten er byggkontekst eller kommandoens input.

@@ -4,6 +4,24 @@ Kjør kommandoene som utvikleren på verten. Agentbox velger sin egen rootless
 Docker-instans; du trenger ikke bytte Docker-context eller sette `DOCKER_HOST`.
 Se [installasjon](installation.md) hvis `doctor` ikke fungerer.
 
+## Stopp og start Agentbox
+
+Disse kommandoene krever administratorrettigheter:
+
+```sh
+sudo abx system down
+sudo abx system up
+```
+
+`down` avbryter aktive kjøringer og stopper alle miljøer, rootless Docker og
+adresse- og øktvakten. Det gjelder også miljøer startet med `--keep-running`.
+Docker-data og registrerte mounts beholdes. Automatisk oppstart ved omstart av
+verten deaktiveres.
+
+`up` starter Docker og vakten, og aktiverer automatisk oppstart igjen.
+Start deretter miljøene du trenger med `abx start`. Begge systemkommandoene
+kan kjøres på nytt hvis en systemd-operasjon feiler.
+
 ## Utskrift og automatisering
 
 Standardutskriften har tabeller for lister, navngitte felt for detaljer og

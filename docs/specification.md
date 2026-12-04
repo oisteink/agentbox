@@ -54,6 +54,10 @@ sende data ut; domenepolicyen gir ingen innholdsfiltrering.
 - Daglige Docker-operasjoner går via en fast sudo-hjelper som `agentbox`, med
   strukturert JSON på stdin og renset prosessmiljø. Fast socket, rootless-modus,
   daemon-ID, datasti, Docker-versjon og rapportert cgroup-støtte kontrolleres.
+- `sudo abx system down` stopper den dedikerte brukerinstansen og deaktiverer
+  automatisk oppstart ved vertsreboot. Aktive kjøringer avbrytes og installasjonens
+  data beholdes. `sudo abx system up` aktiverer oppstart ved vertsreboot og
+  bekrefter at Docker og vakten er aktive. Miljøer startes deretter eksplisitt.
 - Andre Docker-instansers konfigurasjon og context endres ikke. Docker-socketen
   eksponeres ikke over ubeskyttet TCP eller i agentcontainerne.
 
