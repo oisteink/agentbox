@@ -81,6 +81,9 @@ og innlogging. `abx start example-codex --keep-running` lar miljøet kjøre
 frem til `abx stop example-codex`. `abx remove example-codex` sletter containerlaget,
 inkludert innlogging og verktøyoppsett. Monterte filer i katalogmounts beholdes.
 
+Administrator stopper hele installasjonen med `sudo abx system down` og starter
+tjenestene igjen med `sudo abx system up`. Se [stopp og oppstart](docs/usage.md#stopp-og-start-agentbox).
+
 Sett `persistent: false` i miljøfilen for et nytt containerlag ved hver økt.
 Eksplisitte mounts bevares.
 Start/exec fjerner et slikt miljø ved siste avslutning, uten keep-running.

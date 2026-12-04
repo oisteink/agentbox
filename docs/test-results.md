@@ -35,6 +35,24 @@ Labprøvene bruker syntetiske tokens,
 uten ekte nøkler eller modellkall. En separat manuell Codex/Context7-prøve
 31. oktober fullførte ett read-only modellkall med `resolve-library-id`.
 
+## Systemstopp og -oppstart
+
+27 prøver av systemkommandoer, sesjoner og midlertidige kjøringer bestod
+4. desember 2026 i Ubuntu 24.04 amd64 med kjerne 6.8.0-149-generic,
+systemd 255 og rootless Docker 29.9.3. `test_system.py` bekreftet at gjentatt
+`down` stopper en aktiv jobb med `--keep-running`, at agent og proxy fortsatt
+er stoppet etter gjentatt `up`, og at eksplisitt miljøstart bevarer containerlag,
+katalogmount og volum. Den separate rootful Docker-tjenesten beholdt samme
+systemd-invokasjons-ID.
+
+Agentbox forble av da VM-en startet på nytt etter `down`. Etter `up` og en
+ny omstart startet rootless Docker og vakten automatisk. `abx doctor` bekreftet
+tilgang til riktig daemon.
+
+304 Python-enhetstester, Ruff, Bash-syntaks, gofmt, Go race og vet bestod.
+`govulncheck` rapporterte `GO-2026-6859` for repoets Go 1.27.3. Laben bygde
+proxyimaget med Go 1.27.4 og bestod proxybyggets sårbarhetssjekk.
+
 ## Verifisert omfang
 
 - Installasjon: proxyimage ved første oppsett, gjenbruk under reinstallasjon

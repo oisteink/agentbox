@@ -11,7 +11,7 @@ import uuid
 from dataclasses import replace
 from pathlib import Path
 
-from . import completion, config, images, mounts, sessions
+from . import completion, config, images, mounts, sessions, system
 from .control import Control
 from .errors import AgentboxError
 from .output import Output, confirm, failure, success, write_frame
@@ -470,6 +470,10 @@ def parser():
     commands = cli.add_subparsers(dest="action", required=True)
     commands.add_parser("doctor")
     commands.add_parser("status")
+    system_parser = commands.add_parser("system", help="Start or stop the Agentbox installation")
+    system_ops = system_parser.add_subparsers(dest="operation", required=True)
+    system_ops.add_parser("up", help="Start Agentbox and enable startup at boot (requires root)")
+    system_ops.add_parser("down", help="Stop Agentbox and disable startup at boot (requires root)")
     image = commands.add_parser("image", help="Manage local Dockerfile recipes and builds")
     image_ops = image.add_subparsers(dest="operation", required=True)
     image_ops.add_parser("list")
@@ -557,6 +561,9 @@ def main():
         if args.action == "validate":
             environment = config.load(args.config)
             _output.finish(success(environment.to_dict() if _output.json_mode else "OK"))
+            return
+        if args.action == "system":
+            _output.finish(success(system.manage(args.operation)))
             return
         settings = load_settings()
         if os.getuid() != settings["operator_uid"]:

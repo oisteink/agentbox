@@ -68,7 +68,7 @@ System_Ext(services, "Tjenester brukt av agentene", "Eksterne API-er, MCP-tjenes
 System_Ext(registry, "Kilder for kjøremiljøer", "Images og byggeavhengigheter; tilgang fra betrodd kontrollside.")
 
 System_Boundary(agentbox, "Agentbox") {
-    Container(cli, "abx", "Python; utviklerens UID", "Validerer miljøfiler, velger lokale/medfølgende maler og klargjør imagebygg. Administrerer utviklerens ACL-endringer.")
+    Container(cli, "abx", "Python; utvikler eller root", "Validerer miljøfiler, klargjør imagebygg og administrerer utviklerens ACL-endringer. Root styrer installasjonens systemd-brukerinstans.")
     ContainerDb(recipes, "Miljøfiler og lokale imageoppskrifter", "Utviklerens filer", "~/.config/agentbox; YAML og lokale Dockerfiles med byggkontekst.")
     ContainerDb(journal, "ACL-journal", "Private JSON-filer", "/var/lib/agentbox-operator; eies av utvikleren.")
     Container(control, "Kontrollhjelper", "Python; agentbox UID", "Bygger images, registrerer aktive kjøringer og styrer miljøer, proxy og terminaler.")
@@ -125,6 +125,8 @@ SHOW_LEGEND()
   agent, proxy og hjemmekatalog; nettverkstilgang følger pilene og nodenes beskrivelser.
 - Utviklerkontoen og `agentbox` er separate vertsbrukere. Kontrollhjelperen
   kjører utenfor agentcontainerne; kode og private kontrollfiler monteres ikke inn.
+- Administrator styrer Docker og vakten samlet via systemd-brukerinstansen for
+  `agentbox`. Utvikleren bruker egne CLI-kommandoer per miljø.
 - Én agent og én proxy vises. Hvert ekstra miljø får sitt eget par og egne
   nettverk. Docker-instansen og kontrollsiden er felles.
 - Agenten har ingen forbindelse til Docker-socketen og ingen direkte
