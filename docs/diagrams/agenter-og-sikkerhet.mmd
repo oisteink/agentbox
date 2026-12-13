@@ -1,0 +1,35 @@
+%%{init: {'flowchart': {'wrappingWidth': 1000}}}%%
+flowchart TB
+    U["👤 DU<br/>Gir en oppgave og<br/>bestemmer tilgangen"]
+    A["⚙️ AGENTPROGRAMMET (HARNESS)<br/>Kan være en utvidelse (plugin) i en IDE<br/>Holder orden på oppgaven og<br/>utfører verktøyforespørsler"]
+    M["🧠 SPRÅKMODELLEN · LLM<br/>Tolker informasjon og<br/>foreslår neste steg<br/>Kan kjøre hos en ekstern<br/>leverandør"]
+    U -->|"Oppgave"| A
+    A -->|"Resultat til deg"| U
+    A -->|"Instruksjoner, samtale og<br/>resultater fra verktøy"| M
+    M -->|"Svar eller forespørsel om<br/>å bruke et verktøy"| A
+    subgraph T["🧰 VERKTØY OG PROGRAMMER"]
+        W["🔎 WEBSØK<br/>Sender søkeord ut<br/>og henter treff"]
+        B["🌐 NETTLESER<br/>Leser sider, klikker<br/>og fyller ut skjemaer"]
+        S["💻 SHELL /<br/>KOMMANDOLINJE<br/>Starter programmer<br/>og kjører kommandoer"]
+        I["🧩 IDE-VERKTØY<br/>F.eks. i VS Code<br/>Leser og endrer kode,<br/>henter feilmeldinger og kjører tester"]
+        F["📁 FILER OG TJENESTER<br/>Leser dokumenter og bruker<br/>f.eks. e-post eller chat"]
+    end
+    A -->|"Bruker verktøy innenfor<br/>tilgangene den har"| T
+    W -.-> RW["⚠️ Treff kan inneholde feil<br/>eller forsøk på å<br/>styre agenten."]
+    B -.-> RB["⚠️ Innlogging kan gi tilgang<br/>til private opplysninger<br/>og handlinger på dine vegne."]
+    S -.-> RS["⚠️ Kommandoer kan endre<br/>eller slette filer og<br/>installere programmer."]
+    I -.-> RI["⚠️ Tilgang til prosjektet og<br/>handlinger i editoren avhenger<br/>av verktøy og rettigheter."]
+    F -.-> RF["⚠️ Opplysninger kan bli lest,<br/>endret eller slettet."]
+    L["⚠️ FELLES RISIKO: INFORMASJONSLEKKASJE<br/>Alle verktøy som kan sende data ut, kan lekke opplysninger.<br/>For eksempel via søkeord, nettskjemaer, GitHub, forum, e-post eller filopplasting.<br/>Modellen ber om handlingen. Agentprogrammet utfører den hvis tilgangene tillater det."]
+    RW ~~~ L
+    RB ~~~ L
+    RS ~~~ L
+    RI ~~~ L
+    RF ~~~ L
+    classDef main fill:#e8effa,stroke:#41638c,color:#172b45
+    classDef tool fill:#eef4ef,stroke:#577560,color:#203c29
+    classDef risk fill:#fff3df,stroke:#a97825,color:#583d12
+    class U,A,M main
+    class W,B,S,I,F tool
+    class RW,RB,RS,RI,RF,L risk
+    style T fill:#f5f5f5,stroke:none
